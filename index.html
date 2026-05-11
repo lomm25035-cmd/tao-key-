@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tạo Key DUCHUY</title>
+<style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    #key { font-size: 20px; margin: 20px; color: blue; }
+    button, select { padding: 10px; font-size: 16px; margin: 5px; }
+</style>
+</head>
+<body>
+
+<h2>Tạo Key DUCHUY</h2>
+
+<select id="type">
+    <option value="1">1 ngày</option>
+    <option value="7">7 ngày</option>
+    <option value="30">30 ngày</option>
+</select>
+
+<br>
+
+<button onclick="generateKey()">Tạo Key</button>
+
+<div id="key">Chưa tạo</div>
+
+<script>
+function randomString(len) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let result = "";
+    for (let i = 0; i < len; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+}
+
+function generateKey() {
+    const days = parseInt(document.getElementById("type").value);
+
+    // thời gian hết hạn (timestamp)
+    const now = Date.now();
+    const expire = now + days * 24 * 60 * 60 * 1000;
+
+    // mã hóa thời gian thành base36 cho ngắn
+    const timeCode = expire.toString(36).toUpperCase();
+
+    const part1 = randomString(3);
+    const part2 = randomString(3);
+
+    const key = `DUCHUY-${part1}-${part2}-${timeCode}`;
+
+    document.getElementById("key").innerText = key;
+}
+</script>
+
+</body>
+</html>
+function checkKey(key) {
+    const parts = key.split("-");
+    const timeCode = parts[3];
+
+    const expire = parseInt(timeCode, 36);
+    const now = Date.now();
+
+    if (now > expire) {
+        return "Key đã hết hạn";
+    } else {
+        return "Key còn hạn";
+    }
+}
